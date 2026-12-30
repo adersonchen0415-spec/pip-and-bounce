@@ -1,0 +1,12 @@
+{
+  "name": "pip-and-bounce",
+  "version": "1.0.0",
+  "description": "An easy offline-ready arcade snake game where you eat dots and dodge bouncing pinballs.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

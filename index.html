@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pip &amp; Bounce — Snake &amp; Pinball Dodge Game</title>
+  <meta name="description" content="Play Pip & Bounce, an easy offline-ready arcade snake game where you eat dots, build combos, and dodge bouncing pinballs." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fbf7ef'/%3E%3Ccircle cx='11' cy='11' r='5' fill='%23e24c2e'/%3E%3Ccircle cx='21' cy='21' r='6' fill='%2399a3ad' stroke='%23b83227' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar" aria-label="Game header and controls">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="mark-dot"></span>
+          <span class="mark-ball"></span>
+        </div>
+        <div class="brand-text">
+          <h1 id="game-title">Pip &amp; Bounce</h1>
+          <p class="subtitle">Eat the dots. Dodge the pinballs.</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="mode-switch" role="group" aria-label="Difficulty">
+          <button type="button" class="mode-btn is-active" data-mode="easy" id="mode-easy" aria-pressed="true">Easy</button>
+          <button type="button" class="mode-btn" data-mode="normal" id="mode-normal" aria-pressed="false">Normal</button>
+          <button type="button" class="mode-btn" data-mode="hard" id="mode-hard" aria-pressed="false">Hard</button>
+        </div>
+        <button type="button" class="icon-btn" id="btn-mute" aria-label="Mute sound" aria-pressed="false" title="Toggle sound (M)">
+          <svg class="icon-svg" id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-svg is-hidden" id="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-pause" aria-label="Pause game" aria-pressed="false" title="Pause (P)" disabled>
+          <svg class="icon-svg" id="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+          <svg class="icon-svg is-hidden" id="icon-resume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-theme" aria-label="Switch color theme" title="Toggle light or dark theme">
+          <svg class="icon-svg" id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-svg is-hidden" id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="scoreboard" aria-label="Game stats">
+      <div class="stat">
+        <span class="stat-label">Score</span>
+        <span class="stat-value" id="hud-score">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Best</span>
+        <span class="stat-value" id="hud-best">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Dots</span>
+        <span class="stat-value" id="hud-dots">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Pinballs</span>
+        <span class="stat-value" id="hud-balls">1</span>
+      </div>
+      <div class="stat stat-combo" id="hud-combo-wrap" aria-live="polite">
+        <span class="stat-label">Combo</span>
+        <span class="stat-value" id="hud-combo">×1</span>
+      </div>
+      <div class="stat stat-shield is-hidden" id="hud-shield-wrap" aria-live="polite">
+        <span class="stat-label">Shield</span>
+        <span class="stat-value" id="hud-shield">ON</span>
+      </div>
+    </section>
+
+    <section class="board-frame" aria-label="Game arena">
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="game-canvas" width="800" height="600" role="img" aria-label="Pip and Bounce snake and pinball game board"></canvas>
+
+        <div class="overlay" id="overlay-start">
+          <div class="overlay-card">
+            <p class="overlay-kicker" id="mode-summary">Easy · Wrap edges · 1 starter pinball</p>
+            <h2>Ready to roll?</h2>
+            <p class="overlay-copy">
+              Guide the snake to eat glowing coral dots, grab mint shields to deflect a hit, and dodge the steel pinballs bouncing across the table.
+            </p>
+            <button type="button" class="primary-btn" id="btn-play">Play Game</button>
+            <p class="overlay-hint">Use Arrow Keys, WASD, or swipe · Press Space to start</p>
+          </div>
+        </div>
+
+        <div class="overlay is-hidden" id="overlay-pause">
+          <div class="overlay-card overlay-card-compact">
+            <h2>Paused</h2>
+            <p class="overlay-copy">Take a breather — the pinballs are frozen.</p>
+            <div class="overlay-actions">
+              <button type="button" class="primary-btn" id="btn-resume">Resume</button>
+              <button type="button" class="secondary-btn" id="btn-restart-paused">Restart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="overlay is-hidden" id="overlay-over">
+          <div class="overlay-card">
+            <p class="overlay-kicker" id="over-reason">Hit by a pinball</p>
+            <h2 id="over-title">Good run!</h2>
+            <div class="summary-grid">
+              <div class="summary-cell">
+                <span class="summary-label">Score</span>
+                <span class="summary-value" id="over-score">0</span>
+              </div>
+              <div class="summary-cell">
+                <span class="summary-label">Best</span>
+                <span class="summary-value" id="over-best">0</span>
+              </div>
+              <div class="summary-cell">
+                <span class="summary-label">Dots</span>
+                <span class="summary-value" id="over-dots">0</span>
+              </div>
+              <div class="summary-cell">
+                <span class="summary-label">Time</span>
+                <span class="summary-value" id="over-time">0s</span>
+              </div>
+            </div>
+            <div class="overlay-actions">
+              <button type="button" class="primary-btn" id="btn-play-again">Play Again</button>
+            </div>
+            <p class="overlay-hint">Press Space or Enter for a fresh round</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="board-footer" aria-label="Controls legend">
+        <div class="legend-items">
+          <span class="legend-item"><i class="swatch swatch-dot"></i>Dot (+10)</span>
+          <span class="legend-item"><i class="swatch swatch-shield"></i>Shield berry</span>
+          <span class="legend-item"><i class="swatch swatch-ball"></i>Pinball (dodge!)</span>
+        </div>
+        <span class="controls-note" id="rule-note">Edges wrap around</span>
+      </footer>
+    </section>
+
+    <section class="touch-controls" aria-label="Direction pad">
+      <button type="button" class="dpad-btn dpad-up" data-dir="up" id="dpad-up" aria-label="Move up">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+      </button>
+      <div class="dpad-mid">
+        <button type="button" class="dpad-btn dpad-left" data-dir="left" id="dpad-left" aria-label="Move left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button type="button" class="dpad-btn dpad-right" data-dir="right" id="dpad-right" aria-label="Move right">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+      <button type="button" class="dpad-btn dpad-down" data-dir="down" id="dpad-down" aria-label="Move down">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+    </section>
+  </main>
+
+  <script src="game.js?v=2"></script>
+</body>
+</html>
