@@ -2,6 +2,8 @@
 
 An easy, offline-ready Snake × Pinball dodge arcade game built with plain HTML, CSS, and JavaScript. Guide the snake to eat coral dots, build combo multipliers, grab mint shield berries to deflect hits, and dodge bouncing steel pinballs.
 
+**Play online:** https://adersonchen0415-spec.github.io/pip-and-bounce/
+
 ## Play Modes
 
 - **Easy**: Wrap-around edges, gentle starting speed, and 1 starter pinball (adds up to 3 gradually).
